@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Apex Realty | Premium Properties</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1a2a3a;
+            line-height: 1.5;
+        }
+
+        /* header & navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c5f2d;
+        }
+        .logo span {
+            color: #d4a373;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e2f3e;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #2c5f2d;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* buttons */
+        .btn-primary {
+            background-color: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+        .btn-primary:hover {
+            background-color: #1f4520;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2c5f2d;
+            color: #2c5f2d;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: #2c5f2d;
+            color: white;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(135deg, #e9f5e9 0%, #fef7e0 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #1e3a2f;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: #2d4a3b;
+        }
+        .search-box {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        .search-box input, .search-box select {
+            padding: 0.8rem 1rem;
+            border-radius: 50px;
+            border: 1px solid #ccc;
+            flex: 1;
+            min-width: 160px;
+            font-size: 1rem;
+        }
+        .search-box button {
+            border-radius: 50px;
+        }
+
+        /* section styling */
+        .section {
+            max-width: 1300px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: #1f3b2c;
+        }
+        .section-header p {
+            color: #4a5b4e;
+            max-width: 600px;
+            margin: 0.5rem auto 0;
+        }
+
+        /* property grid */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .property-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+        }
+        .prop-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-color: #d9e3cc;
+        }
+        .prop-details {
+            padding: 1.5rem;
+        }
+        .price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c5f2d;
+            margin-bottom: 0.5rem;
+        }
+        .address {
+            color: #5a6e5c;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .features {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: #3e5a41;
+            font-size: 0.9rem;
+        }
+        .tag {
+            background: #f0f4ed;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        /* contact / about section */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #f9faf7;
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 250px;
+        }
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .contact-info p {
+            margin: 0.7rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-family: inherit;
+        }
+        .contact-form textarea {
+            min-height: 100px;
+        }
+
+        footer {
+            background: #1a2a1f;
+            color: #dfe6db;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 0 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">Apex<span>Realty</span></div>
+            <div class="mobile-menu" id="mobileMenuBtn">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Home</a></li>
+                <li><a href="#listings">Listings</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#">Sell</a></li>
+                <li><a href="#">Agents</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Dream Home</h1>
+            <p>Luxury, comfort, and the perfect location — our properties are curated just for you.</p>
+            <div class="search-box">
+                <input type="text" placeholder="City, zip code or address" id="searchInput">
+                <select id="propType">
+                    <option value="all">All types</option>
+                    <option value="house">House</option>
+                    <option value="apartment">Apartment</option>
+                    <option value="villa">Villa</option>
+                </select>
+                <button class="btn-primary" id="searchBtn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="listings">
+        <div class="section-header">
+            <h2>Featured Properties</h2>
+            <p>Handpicked homes in the most desirable neighborhoods</p>
+        </div>
+        <div class="property-grid" id="propertiesGrid">
+            <!-- dynamic cards injected via JS -->
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="contact-row">
+            <div class="contact-info">
+                <h3>📞 Contact us</h3>
+                <p>📍 451 Park Avenue, New York, NY 10022</p>
+                <p>📧 hello@apexrealty.com</p>
+                <p>📞 +1 (555) 789-1234</p>
+                <p style="margin-top:1rem;">⭐ Trusted by 2,500+ happy homeowners and investors.</p>
+            </div>
+            <div class="contact-form">
+                <h3>Request a viewing</h3>
+                <form id="inquiryForm">
+                    <input type="text" placeholder="Full name" required id="fullName">
+                    <input type="email" placeholder="Email address" required id="emailId">
+                    <input type="tel" placeholder="Phone number">
+                    <textarea placeholder="Which property interests you? (optional)"></textarea>
+                    <button type="submit" class="btn-primary" style="width:100%">Send Message</button>
+                </form>
+                <p id="formFeedback" style="margin-top: 0.5rem; font-size:0.9rem;"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Apex Realty — Building dreams, one home at a time. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Sample property database (you can replace with your own)
+        const properties = [
+            {
+                id: 1,
+                title: "Modern Downtown Loft",
+                type: "apartment",
+                price: "$450,000",
+                address: "120 Main St, Austin, TX",
+                beds: 2,
+                baths: 2,
+                sqft: "1,250 sqft",
+                img: "https://placehold.co/600x400/bfd9bf/2c5f2d?text=Modern+Loft"
+            },
+            {
+                id: 2,
+                title: "Sunset Hills Family Home",
+                type: "house",
+                price: "$789,000",
+                address: "42 Oakwood Dr, Denver, CO",
+                beds: 4,
+                baths: 3,
+                sqft: "2,400 sqft",
+                img: "https://placehold.co/600x400/d4e2d4/2c5f2d?text=Family+Home"
+            },
+            {
+                id: 3,
+                title: "Luxury Beachfront Villa",
+                type: "villa",
+                price: "$1,290,000",
+                address: "7 Ocean Ave, Malibu, CA",
+                beds: 5,
+                baths: 4,
+                sqft: "3,700 sqft",
+                img: "https://placehold.co/600x400/f0e6d2/2c5f2d?text=Beach+Villa"
+            },
+            {
+                id: 4,
+                title: "Cozy Suburban Retreat",
+                type: "house",
+                price: "$365,000",
+                address: "88 Cedar Ln, Portland, OR",
+                beds: 3,
+                baths: 2,
+                sqft: "1,820 sqft",
+                img: "https://placehold.co/600x400/e2e8dd/2c5f2d?text=Cozy+Retreat"
+            },
+            {
+                id: 5,
+                title: "City View Apartment",
+                type: "apartment",
+                price: "$525,000",
+                address: "300 Sky Tower, Chicago, IL",
+                beds: 2,
+                baths: 2,
+                sqft: "1,100 sqft",
+                img: "https://placehold.co/600x400/cdd9cd/2c5f2d?text=City+Apartment"
+            },
+            {
+                id: 6,
+                title: "Estate with Garden & Pool",
+                type: "villa",
+                price: "$2,100,000",
+                address: "15 Royal Palm, Miami, FL",
+                beds: 6,
+                baths: 5,
+                sqft: "5,200 sqft",
+                img: "https://placehold.co/600x400/f2ebd5/2c5f2d?text=Luxury+Estate"
+            }
+        ];
+
+        function displayProperties(filterType = "all", searchTerm = "") {
+            const grid = document.getElementById("propertiesGrid");
+            if (!grid) return;
+            
+            let filtered = properties;
+            if (filterType !== "all") {
+                filtered = filtered.filter(prop => prop.type === filterType);
+            }
+            if (searchTerm.trim() !== "") {
+                const term = searchTerm.trim().toLowerCase();
+                filtered = filtered.filter(prop => 
+                    prop.title.toLowerCase().includes(term) || 
+                    prop.address.toLowerCase().includes(term)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">No properties match your search. Try different keywords.</div>`;
+                return;
+            }
+
+            let html = "";
+            for (let prop of filtered) {
+                html += `
+                    <div class="property-card">
+                        <div class="prop-img" style="background-image: url('${prop.img}'); background-size:cover;"></div>
+                        <div class="prop-details">
+                            <div class="price">${prop.price}</div>
+                            <div class="address">${prop.address}</div>
+                            <div class="features">🛏️ ${prop.beds} beds  🛁 ${prop.baths} baths  📐 ${prop.sqft}</div>
+                            <span class="tag">${prop.type.charAt(0).toUpperCase() + prop.type.slice(1)}</span>
+                            <div style="margin-top:1rem;"><button class="btn-outline" style="padding:0.4rem 1rem; font-size:0.8rem;">Inquire</button></div>
+                        </div>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        // search event listeners
+        const searchBtn = document.getElementById("searchBtn");
+        const searchInput = document.getElementById("searchInput");
+        const propTypeSelect = document.getElementById("propType");
+
+        function performSearch() {
+            const filterVal = propTypeSelect.value;
+            const searchVal = searchInput.value;
+            displayProperties(filterVal, searchVal);
+        }
+
+        if (searchBtn) {
+            searchBtn.addEventListener("click", performSearch);
+        }
+        if (searchInput) {
+            searchInput.addEventListener("keyup", (e) => {
+                if (e.key === "Enter") performSearch();
+            });
+        }
+
+        // initial load all properties
+        displayProperties("all", "");
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById("mobileMenuBtn");
+        const navLinks = document.getElementById("navLinks");
+        if (mobileBtn && navLinks) {
